@@ -1,4 +1,4 @@
-import { GraduationCap, BookMarked, FolderKanban, Award, ImageOff } from 'lucide-react';
+import { GraduationCap, BookMarked, FolderKanban, Award, BadgeCheck } from 'lucide-react';
 import { education } from '@/data/profile';
 
 export default function Education() {
@@ -12,14 +12,9 @@ export default function Education() {
         <div className="mt-12 card p-8">
           <div className="flex flex-col md:flex-row gap-6 md:items-start">
             <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-600/15 border border-cyan-400/25 flex items-center justify-center shrink-0">
-              {education.logo ? (
-                <img src={education.logo} alt={`${education.shortName} logo`} className="w-14 h-14 object-contain rounded" />
-              ) : (
-                <div className="flex flex-col items-center text-slate-500">
-                  <ImageOff size={20} />
-                  <span className="text-[9px] mt-1">logo placeholder</span>
-                </div>
-              )}
+              <span className="text-lg font-bold tracking-wide bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                {education.shortName}
+              </span>
             </div>
 
             <div className="flex-1">
@@ -29,12 +24,14 @@ export default function Education() {
               <span className="chip mt-3">Currently: {education.semester}</span>
             </div>
 
-            <div className="flex items-start gap-3 text-slate-400 text-sm md:max-w-xs">
+            <div className="flex items-start gap-3 md:max-w-xs">
               <GraduationCap size={18} className="text-cyan-400 shrink-0 mt-0.5" />
-              <p>
-                No CGPA, marks or academic awards are shown yet — they will be added with verified
-                results only.
-              </p>
+              <div>
+                <span className="block text-xs uppercase tracking-wider text-slate-500">CGPA</span>
+                <span className="block text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mt-0.5">
+                  {education.cgpa}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -61,9 +58,14 @@ export default function Education() {
               <h4 className="flex items-center gap-2 font-semibold mt-6 mb-3">
                 <Award size={17} className="text-cyan-400" /> Certificates
               </h4>
-              <p className="text-sm text-slate-500 italic">
-                Certificates will appear here as they are earned and verified.
-              </p>
+              <ul className="space-y-2 text-sm text-slate-400">
+                {education.certificates.map((c) => (
+                  <li key={c} className="flex gap-2">
+                    <BadgeCheck size={16} className="text-emerald-400 shrink-0 mt-0.5" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
